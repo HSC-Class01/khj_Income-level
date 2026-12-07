@@ -1,0 +1,10 @@
+{
+  "status": "awaiting_source_data",
+  "source": "질병관리청 국민건강영양조사(KNHANES)",
+  "year": null,
+  "indicator": "소득수준별 치과 미충족 의료 경험률",
+  "unit": "%",
+  "weight_applied": null,
+  "groups": [],
+  "message": "공식 원시자료와 해당 연도 변수 매핑이 등록되면 분석 결과가 표시됩니다. 현재는 검증된 관측값이 없어 수치를 표시하지 않습니다."
+}
