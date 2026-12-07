@@ -1,0 +1,14 @@
+{
+  "description": "연도별 KNHANES 변수 매핑. 반드시 해당 연도 원시자료 이용지침서에서 변수명과 코드값을 확인한 뒤 수정하세요.",
+  "year": null,
+  "income_variable": null,
+  "dental_unmet_variable": null,
+  "dental_use_variable": null,
+  "weight_variable": null,
+  "strata_variable": null,
+  "cluster_variable": null,
+  "income_codes": {},
+  "unmet_yes_codes": [],
+  "use_yes_codes": [],
+  "note": "빈 값은 의도된 상태입니다. 확인되지 않은 변수명을 추측해 분석하지 않습니다."
+}
