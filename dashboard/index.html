@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소득 수준에 따른 치과 진료 이용 격차 분석</title>
+<style>
+:root{--ink:#20231e;--paper:#f6f5ef;--yellow:#eaff00;--orange:#ff8a24;--muted:#686b63;--line:#dedfd5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+header{background:var(--yellow);padding:42px max(22px,calc((100% - 1120px)/2)) 38px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,56px);line-height:1.08;max-width:850px;margin:18px 0}
+header p{max-width:720px;line-height:1.7;margin:0}
+main{max-width:1120px;margin:32px auto;padding:0 22px 60px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h2{font-size:16px;margin:0 0 12px}.value{font-size:25px;font-weight:800}.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.section{margin-top:26px}.section h2{font-size:22px;margin:0 0 14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.status{display:inline-block;background:#fff0dd;color:#8b4300;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted)}
+.bar{height:12px;background:#f0eee6;border-radius:20px;overflow:hidden;min-width:90px}.bar>i{display:block;height:100%;background:var(--orange);width:0}
+footer{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.7}
+a{color:#6c4100} @media(max-width:720px){.grid{grid-template-columns:1fr}main{margin-top:20px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">PUBLIC HEALTH DATA PROJECT · 2026</div><h1>소득 수준에 따른<br>치과 진료 이용 격차 분석</h1><p>질병관리청 국민건강영양조사 자료를 활용해 소득수준별 치과 미충족 의료 경험의 차이를 살펴봅니다.</p></header>
+<main>
+<div class="grid">
+ <div class="card"><h2>주 분석 자료</h2><div class="value">KNHANES</div><div class="sub">질병관리청 국민건강영양조사</div></div>
+ <div class="card"><h2>분석 지표</h2><div class="value">미충족 의료율</div><div class="sub">필요한 치과 진료를 받지 못한 경험</div></div>
+ <div class="card"><h2>분석 상태</h2><div id="status" class="status">원시자료 등록 대기</div><div id="year" class="sub">분석 연도 미등록</div></div>
+</div>
+<section class="section"><h2>소득수준별 치과 미충족 의료율</h2><div class="panel"><p id="message" class="sub">공식 원시자료와 해당 연도 변수 정의를 확인한 후 분석 결과를 표시합니다. 현재 검증된 원시자료가 없어 임의의 수치는 표시하지 않습니다.</p><div id="results"></div></div></section>
+<section class="section"><h2>분석 해석 시 유의사항</h2><div class="panel sub"><ul><li>치과 미충족 의료율은 실제 치과 진료 이용률과 반대 방향의 개념이지만 동일한 지표는 아닙니다.</li><li>소득 분위별 비교에는 해당 연도 변수 코드와 결측 처리 기준 확인이 필요합니다.</li><li>국민건강영양조사는 복합표본조사이므로 공식 모집단 추정에는 층화·집락·가중치를 반영해야 합니다.</li><li>연도 간 비교 시 조사 설계와 변수 정의의 일관성을 확인해야 합니다.</li></ul></div></section>
+<section class="section"><h2>자료 출처</h2><div class="panel sub"><p><a href="https://knhanes.kdca.go.kr/knhanes/main.do" target="_blank" rel="noopener">질병관리청 국민건강영양조사</a></p><p><a href="https://www.kdca.go.kr/bbs/kdca/42/304276/download.do" target="_blank" rel="noopener">원시자료 이용 절차 안내</a></p><p><a href="https://github.com/HSC-Class01/khj_Income-level" target="_blank" rel="noopener">GitHub 프로젝트 저장소</a></p></div></section>
+<footer>연구자: 김현지 · 데이터 출처: 질병관리청 국민건강영양조사 · 집계 결과만 공개하며 개인 단위 원시자료는 공개 저장소에 게시하지 않습니다.</footer>
+</main>
+<script>
+fetch('./data/analysis.json').then(r=>r.json()).then(d=>{
+ const status=document.getElementById('status'), year=document.getElementById('year'), msg=document.getElementById('message'), root=document.getElementById('results');
+ if(d.status==='unweighted_descriptive' && d.groups?.length){
+  status.textContent='분석 데이터 등록'; year.textContent='분석 연도: '+d.year;
+  msg.textContent=d.warning||'';
+  const max=Math.max(...d.groups.map(x=>x.unmet_rate_unweighted),1);
+  let html='<table><thead><tr><th>소득 수준</th><th>유효 표본수</th><th>미충족 의료율</th><th>비교</th></tr></thead><tbody>';
+  for(const g of d.groups){html+='<tr><td>'+g.income_level+'</td><td>'+g.sample_n.toLocaleString()+'</td><td><b>'+g.unmet_rate_unweighted.toFixed(2)+'%</b></td><td><div class="bar"><i style="width:'+(g.unmet_rate_unweighted/max*100)+'%"></i></div></td></tr>'}
+  root.innerHTML=html+'</tbody></table>';
+ } else { year.textContent='분석 연도 미등록'; msg.textContent=d.message||msg.textContent; }
+}).catch(()=>{});
+</script>
+</body></html>
