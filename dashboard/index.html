@@ -2,51 +2,109 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>소득 수준에 따른 치과 진료 이용 격차 분석</title>
+<title>소득 수준에 따른 치과 진료 이용 격차 분석 | 김현지</title>
 <style>
-:root{--ink:#20231e;--paper:#f6f5ef;--yellow:#eaff00;--orange:#ff8a24;--muted:#686b63;--line:#dedfd5}
+:root{--ink:#20231e;--paper:#f6f5ef;--yellow:#eaff00;--orange:#ff8a24;--muted:#686b63;--line:#dedfd5;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-header{background:var(--yellow);padding:42px max(22px,calc((100% - 1120px)/2)) 38px}
+header{background:var(--yellow);padding:42px max(22px,calc((100% - 1120px)/2)) 40px}
 .kicker{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-h1{font-size:clamp(30px,5vw,56px);line-height:1.08;max-width:850px;margin:18px 0}
-header p{max-width:720px;line-height:1.7;margin:0}
-main{max-width:1120px;margin:32px auto;padding:0 22px 60px}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.08;max-width:850px;margin:18px 0}
+header p{max-width:760px;line-height:1.7;margin:0;font-size:16px}
+main{max-width:1120px;margin:30px auto;padding:0 22px 60px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.card h2{font-size:16px;margin:0 0 12px}.value{font-size:25px;font-weight:800}.sub{color:var(--muted);font-size:13px;line-height:1.6}
-.section{margin-top:26px}.section h2{font-size:22px;margin:0 0 14px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.status{display:inline-block;background:#fff0dd;color:#8b4300;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800}
-table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted)}
-.bar{height:12px;background:#f0eee6;border-radius:20px;overflow:hidden;min-width:90px}.bar>i{display:block;height:100%;background:var(--orange);width:0}
-footer{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.7}
-a{color:#6c4100} @media(max-width:720px){.grid{grid-template-columns:1fr}main{margin-top:20px}}
+.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h2{font-size:14px;color:var(--muted);font-weight:600;margin:0 0 12px}.value{font-size:clamp(25px,3vw,34px);font-weight:850;letter-spacing:-.04em}.sub{color:var(--muted);font-size:13px;line-height:1.65;margin-top:8px}
+.section{margin-top:28px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}.section h2{font-size:22px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:0}
+.panel{padding:22px}.chart-wrap{width:100%;overflow:hidden}.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
+.insight{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.insight article{padding:17px;background:#fff7e9;border-radius:14px}.insight b{display:block;font-size:22px;margin:7px 0}.insight span{font-size:12px;color:var(--muted);line-height:1.5}
+table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:14px}th{font-size:12px;color:var(--muted)}.bar{height:10px;background:#f0eee6;border-radius:20px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--orange)}
+.callout{border-left:4px solid var(--orange);padding:12px 15px;background:#fff7e9;border-radius:0 12px 12px 0;line-height:1.7;font-size:13px}
+.sources a{color:#6c4100;text-decoration:none}.sources a:hover{text-decoration:underline}.sources li{margin:11px 0;line-height:1.55}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:9px 0}summary{font-weight:700;cursor:pointer}.note{font-size:13px;color:var(--muted);line-height:1.75}
+footer{margin-top:28px;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:720px){.grid,.insight{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:6px}main{margin-top:18px}.card,.panel{padding:18px}}
 </style>
 </head>
 <body>
-<header><div class="kicker">PUBLIC HEALTH DATA PROJECT · 2026</div><h1>소득 수준에 따른<br>치과 진료 이용 격차 분석</h1><p>질병관리청 국민건강영양조사 자료를 활용해 소득수준별 치과 미충족 의료 경험의 차이를 살펴봅니다.</p></header>
+<header><div class="kicker">PUBLIC HEALTH DATA PROJECT · 2026</div><h1>소득 수준에 따른<br>치과 진료 이용 격차 분석</h1><p>치과 진료가 필요했지만 받지 못한 경험은 소득 수준에 따라 어떻게 달라질까? 국민건강영양조사 기반의 공식 공표 통계를 모아 연도별 변화와 소득계층 간 격차를 살펴봅니다.</p></header>
 <main>
+<div class="meta"><span class="pill">연구자 · 김현지</span><span class="pill">자료 · 질병관리청 국민건강영양조사</span><span class="pill">대상 · 만 19세 이상</span></div>
 <div class="grid">
- <div class="card"><h2>주 분석 자료</h2><div class="value">KNHANES</div><div class="sub">질병관리청 국민건강영양조사</div></div>
- <div class="card"><h2>분석 지표</h2><div class="value">미충족 의료율</div><div class="sub">필요한 치과 진료를 받지 못한 경험</div></div>
- <div class="card"><h2>분석 상태</h2><div id="status" class="status">원시자료 등록 대기</div><div id="year" class="sub">분석 연도 미등록</div></div>
+ <div class="card"><h2>2024년 치과 미충족 의료율</h2><div class="value">27.7%</div><div class="sub">최근 1년간 치과진료가 필요했으나 받지 못한 성인 비율</div></div>
+ <div class="card"><h2>2020년 소득 하층</h2><div class="value">47.1%</div><div class="sub">같은 해 소득 상층 30.6%보다 16.5%p 높음</div></div>
+ <div class="card"><h2>2016→2024 변화</h2><div class="value">−4.9%p</div><div class="sub">2016년 32.6%에서 2024년 27.7%로 감소</div></div>
 </div>
-<section class="section"><h2>소득수준별 치과 미충족 의료율</h2><div class="panel"><p id="message" class="sub">공식 원시자료와 해당 연도 변수 정의를 확인한 후 분석 결과를 표시합니다. 현재 검증된 원시자료가 없어 임의의 수치는 표시하지 않습니다.</p><div id="results"></div></div></section>
-<section class="section"><h2>분석 해석 시 유의사항</h2><div class="panel sub"><ul><li>치과 미충족 의료율은 실제 치과 진료 이용률과 반대 방향의 개념이지만 동일한 지표는 아닙니다.</li><li>소득 분위별 비교에는 해당 연도 변수 코드와 결측 처리 기준 확인이 필요합니다.</li><li>국민건강영양조사는 복합표본조사이므로 공식 모집단 추정에는 층화·집락·가중치를 반영해야 합니다.</li><li>연도 간 비교 시 조사 설계와 변수 정의의 일관성을 확인해야 합니다.</li></ul></div></section>
-<section class="section"><h2>자료 출처</h2><div class="panel sub"><p><a href="https://knhanes.kdca.go.kr/knhanes/main.do" target="_blank" rel="noopener">질병관리청 국민건강영양조사</a></p><p><a href="https://www.kdca.go.kr/bbs/kdca/42/304276/download.do" target="_blank" rel="noopener">원시자료 이용 절차 안내</a></p><p><a href="https://github.com/HSC-Class01/khj_Income-level" target="_blank" rel="noopener">GitHub 프로젝트 저장소</a></p></div></section>
-<footer>연구자: 김현지 · 데이터 출처: 질병관리청 국민건강영양조사 · 집계 결과만 공개하며 개인 단위 원시자료는 공개 저장소에 게시하지 않습니다.</footer>
+<section class="section"><div class="section-head"><h2>01. 연도별 치과 미충족 의료율</h2><p>단위: % · 만 19세 이상</p></div><div class="panel"><div id="trend" class="chart-wrap"></div><p class="note">2020년 39.8%로 크게 상승한 뒤 2024년 27.7%까지 낮아졌습니다. 이는 치과 진료가 필요했으나 받지 못한 경험의 비율이며, 치과 방문율 자체를 뜻하지 않습니다.</p></div></section>
+<section class="section"><div class="section-head"><h2>02. 소득수준별 치과 미충족 의료율</h2><p>단위: % · 소득 5분위</p></div><div class="panel"><div class="chart-wrap" id="incomeChart"></div><div id="incomeTable"></div><div class="callout" style="margin-top:16px"><b>핵심 해석</b><br>2019년과 2020년 모두 소득 하층의 미충족 의료율이 상층보다 높았습니다. 특히 2020년에는 하층 47.1%, 상층 30.6%로 16.5%p 차이가 나타났습니다. 소득이 낮은 집단에서 치과 진료 접근에 어려움이 더 클 수 있음을 보여주는 결과입니다.</div></div></section>
+<section class="section"><div class="section-head"><h2>03. 2020년 인구 특성별 비교</h2><p>단위: %</p></div><div class="grid">
+ <div class="panel"><h3 style="margin-top:0">성별</h3><div id="gender"></div></div>
+ <div class="panel"><h3 style="margin-top:0">연령별</h3><div id="age"></div></div>
+ <div class="panel"><h3 style="margin-top:0">해석 포인트</h3><p class="note">2020년에는 여성(41.8%)이 남성(37.7%)보다 4.1%p 높았습니다. 연령별로는 30~39세가 44.5%로 가장 높았고, 70세 이상은 33.8%였습니다.</p></div>
+</div></section>
+<section class="section"><h2>04. 종합 분석 및 시사점</h2><div class="panel">
+ <div class="insight">
+  <article><span>소득 격차</span><b>16.5%p</b><span>2020년 하층과 상층 간 차이</span></article>
+  <article><span>최근 전체 추세</span><b>27.7%</b><span>2024년 전체 성인의 치과 미충족 의료율</span></article>
+  <article><span>높은 접근 장벽</span><b>비용·시간</b><span>후속 원시자료 분석에서 미충족 사유 확인 필요</span></article>
+ </div>
+ <h3>연구에서 생각해 볼 점</h3>
+ <ol class="note"><li>치과 진료는 예방·정기검진과 조기치료가 중요하지만, 소득에 따른 경제적 부담 차이가 진료 이용을 제한할 수 있습니다.</li><li>저소득층을 대상으로 구강검진 접근성, 예방진료 지원, 치료비 부담 완화 정책을 검토할 필요가 있습니다.</li><li>미충족 사유(경제적 이유, 시간 부족, 거리 등)를 원시자료에서 추가 분석하면 격차의 원인을 더 구체적으로 살펴볼 수 있습니다.</li></ol>
+</div></section>
+<section class="section"><h2>05. 지표 정의와 분석 방법</h2><div class="panel note">
+ <p><b>치과 미충족 의료율</b>은 최근 1년 동안 본인이 치과진료(검사 또는 치료)가 필요했으나 받지 못한 사람의 분율입니다.</p>
+ <p><b>소득수준</b>은 월 가구소득을 가구원 수의 제곱근으로 나눈 월 가구 균등화소득을 성별·연령별(5세 단위)로 5분위 분류한 것입니다.</p>
+ <p><b>주의:</b> 연도별 전체 추이(2016~2024)와 소득분위별 상세 통계(2019·2020)는 각각 공식 공표 통계표에서 가져온 서로 다른 집계 결과입니다. 동일한 연도별 소득분위 패널자료처럼 연결해 해석하면 안 됩니다. 원시자료로 직접 재분석할 때는 조사 가중치·층화·집락을 반영해야 합니다.</p>
+</div></section>
+<section class="section"><h2>06. 자료 출처</h2><div class="panel sources"><ol>
+<li><a href="https://www.index.go.kr/unity/potal/eNara/sub/showStblGams3.do?freq=Y&amp;idx_cd=F0075&amp;period=N&amp;stts_cd=F007501" target="_blank" rel="noopener"><b>국가지표체계 - 연간 미충족 의료율</b></a><br><span class="note">2016~2024년 치과 미충족 의료율. 원자료: 질병관리청 국민건강영양조사.</span></li>
+<li><a href="https://mods.go.kr/boardDownload.es?bid=10820&amp;list_no=417424&amp;seq=2" target="_blank" rel="noopener"><b>통계청/국가통계포털 사회지표 자료(2020)</b></a><br><span class="note">2020년 소득분위·성별·연령별 미충족 의료율.</span></li>
+<li><a href="https://kostat.go.kr/boardDownload.es?bid=10820&amp;list_no=388792&amp;seq=9" target="_blank" rel="noopener"><b>통계청 사회지표 자료(2019)</b></a><br><span class="note">2019년 소득 5분위별 치과 미충족 의료율.</span></li>
+<li><a href="https://chs.kdca.go.kr/cdhs/biz/pblcVis/pop_idx.do?visIdxSn=697" target="_blank" rel="noopener"><b>질병관리청 - 치과 미충족 의료율 지표 정의</b></a></li>
+<li><a href="https://knhanes.kdca.go.kr/knhanes/main.do" target="_blank" rel="noopener"><b>국민건강영양조사 공식 홈페이지</b></a><br><span class="note">원시자료 및 연도별 이용지침서 다운로드.</span></li>
+</ol></div></section>
+<section class="section"><h2>07. 해석 시 유의사항</h2>
+<details open><summary>미충족 의료율과 치과 이용률은 다른 지표인가요?</summary><p class="note">네. 미충족 의료율은 진료가 필요했지만 받지 못한 사람의 비율입니다. 치과 이용률은 실제로 진료를 이용한 사람의 비율이므로 두 지표를 동일하게 취급하면 안 됩니다.</p></details>
+<details><summary>2020년에 수치가 상승한 이유는 무엇인가요?</summary><p class="note">2020년 치과 미충족 의료율은 39.8%로 전년보다 높았습니다. 코로나19 유행 등 외부 환경이 영향을 주었을 가능성을 생각해 볼 수 있지만, 이 통계만으로 원인을 단정할 수 없습니다.</p></details>
+<details><summary>왜 2021~2024년 소득분위 자료는 없나요?</summary><p class="note">이 화면은 현재 확인 가능한 공식 공표표에서 검증한 2019년·2020년 소득분위별 값을 먼저 제시합니다. 최신 연도의 소득별 분석은 해당 연도 원시자료와 이용지침서의 변수 코드를 확인한 뒤 별도로 계산해야 합니다.</p></details>
+<footer>연구자: 김현지 · 데이터 출처: 질병관리청 국민건강영양조사 및 공식 통계 공표자료 · 개인 단위 원시자료는 저장소에 게시하지 않습니다.</footer>
+</section>
 </main>
 <script>
+const palette={orange:"#ff8a24",ink:"#20231e",muted:"#888b82",grid:"#e7e6de"};
+function lineChart(el,rows){
+ const W=900,H=320,L=52,R=22,T=20,B=42,max=50;
+ const x=i=>L+i*(W-L-R)/(rows.length-1),y=v=>T+(max-v)*(H-T-B)/max;
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="연도별 치과 미충족 의료율 선 그래프">';
+ [0,10,20,30,40,50].forEach(v=>{s+='<line x1="'+L+'" y1="'+y(v)+'" x2="'+(W-R)+'" y2="'+y(v)+'" stroke="'+palette.grid+'"/><text x="'+(L-12)+'" y="'+(y(v)+4)+'" text-anchor="end" fill="'+palette.muted+'" font-size="12">'+v+'</text>'});
+ s+='<polyline fill="none" stroke="'+palette.orange+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="'+rows.map((d,i)=>x(i)+','+y(d.rate)).join(' ')+'"/>';
+ rows.forEach((d,i)=>{s+='<circle cx="'+x(i)+'" cy="'+y(d.rate)+'" r="5" fill="'+palette.orange+'"/><text x="'+x(i)+'" y="'+(y(d.rate)-13)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+palette.ink+'">'+d.rate.toFixed(1)+'</text><text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="12" fill="'+palette.muted+'">'+d.year+'</text>'});
+ s+='</svg>';document.getElementById(el).innerHTML=s;
+}
+function barRows(el,rows,labelKey,rateKey){
+ const max=Math.max(...rows.map(d=>d[rateKey]));
+ document.getElementById(el).innerHTML=rows.map(d=>'<div style="display:grid;grid-template-columns:72px 1fr 54px;gap:10px;align-items:center;margin:13px 0;font-size:13px"><span>'+d[labelKey]+'</span><div class="bar"><i style="width:'+(d[rateKey]/max*100)+'%"></i></div><b style="text-align:right">'+d[rateKey].toFixed(1)+'%</b></div>').join('');
+}
 fetch('./data/analysis.json').then(r=>r.json()).then(d=>{
- const status=document.getElementById('status'), year=document.getElementById('year'), msg=document.getElementById('message'), root=document.getElementById('results');
- if(d.status==='unweighted_descriptive' && d.groups?.length){
-  status.textContent='분석 데이터 등록'; year.textContent='분석 연도: '+d.year;
-  msg.textContent=d.warning||'';
-  const max=Math.max(...d.groups.map(x=>x.unmet_rate_unweighted),1);
-  let html='<table><thead><tr><th>소득 수준</th><th>유효 표본수</th><th>미충족 의료율</th><th>비교</th></tr></thead><tbody>';
-  for(const g of d.groups){html+='<tr><td>'+g.income_level+'</td><td>'+g.sample_n.toLocaleString()+'</td><td><b>'+g.unmet_rate_unweighted.toFixed(2)+'%</b></td><td><div class="bar"><i style="width:'+(g.unmet_rate_unweighted/max*100)+'%"></i></div></td></tr>'}
-  root.innerHTML=html+'</tbody></table>';
- } else { year.textContent='분석 연도 미등록'; msg.textContent=d.message||msg.textContent; }
-}).catch(()=>{});
+ lineChart('trend',d.annual_trend);
+ const years=[2019,2020],groups=['하층','중하층','중층','중상층','상층'];
+ let svg='<svg viewBox="0 0 900 300" role="img" aria-label="2019년과 2020년 소득분위별 치과 미충족 의료율 막대그래프">';
+ const max=50,base=240,scale=4.1;
+ groups.forEach((g,i)=>{
+  const x=120+i*150;
+  [2019,2020].forEach((yr,j)=>{
+   const v=d.income_groups.find(z=>z.year===yr&&z.group===g).rate;
+   const xx=x+j*44,h=v*scale;
+   svg+='<rect x="'+xx+'" y="'+(base-h)+'" width="32" height="'+h+'" rx="5" fill="'+(j===0?'#d9d9cc':palette.orange)+'"/><text x="'+(xx+16)+'" y="'+(base-h-8)+'" text-anchor="middle" font-size="11" fill="'+palette.ink+'">'+v.toFixed(1)+'</text>';
+  });
+  svg+='<text x="'+(x+38)+'" y="266" text-anchor="middle" font-size="13" fill="'+palette.ink+'">'+g+'</text>';
+ });
+ svg+='<text x="10" y="20" font-size="12" fill="'+palette.muted+'">%</text></svg>';
+ document.getElementById('incomeChart').innerHTML=svg;
+ document.getElementById('incomeTable').innerHTML='<table><thead><tr><th>소득 분위</th><th>2019년</th><th>2020년</th><th>2020년 변화 방향</th></tr></thead><tbody>'+groups.map(g=>{const a=d.income_groups.find(z=>z.year===2019&&z.group===g).rate,b=d.income_groups.find(z=>z.year===2020&&z.group===g).rate;return '<tr><td>'+g+'</td><td>'+a.toFixed(1)+'%</td><td><b>'+b.toFixed(1)+'%</b></td><td>'+(b-a>=0?'+':'')+(b-a).toFixed(1)+'%p</td></tr>'}).join('')+'</tbody></table>';
+ barRows('gender',d.demographics_2020.gender,'group','rate');
+ barRows('age',d.demographics_2020.age,'group','rate');
+}).catch(e=>{document.getElementById('trend').textContent='통계 데이터를 불러오지 못했습니다.'});
 </script>
 </body></html>
